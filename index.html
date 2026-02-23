@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея с переливающимся фоном</title>
+    <style>
+        /* Анимированный градиентный фон */
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Контейнер для карточек */
+        .container {
+            max-width: 1200px;
+            display: grid;
+            /* Сетка: карточки будут подстраиваться под размер экрана */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* Стиль карточки */
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px); /* Эффект размытия */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Изображение в карточке */
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover; /* Чтобы фото не растягивалось, а красиво заполняло область */
+        }
+
+        /* Контент под фото */
+        .card-content {
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.4em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .card-content p {
+            margin: 0;
+            font-size: 0.95em;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        h1 {
+            grid-column: 1 / -1; /* Заголовок на всю ширину */
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Жизнь</h1>
+
+        <!-- Карточка 1 -->
+        <div class="card">
+            <img src="IMG_0969.jpg" alt="Фото 1">
+            <div class="card-content">
+                <h3>Германия</h3>
+                <p>Германия (Ульм и Мюнхен): Здесь он рос и пошел в школу (Луитпольдовскую гимназию).</p>
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="card">
+            <img src="IMG_5445.jpg" alt="Фото 2">
+            <div class="card-content">
+                <h3> Италия (Павия)</h3>
+                <p>Италия (Павия): В 15 лет Альберт переехал к родителям в Италию, так как бизнес отца в Мюнхене прогорел. Он обожал этот период за свободу от строгой немецкой дисциплины.</p>
+            </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="card">
+            <img src="IMG_1234.jpg" alt="Фото 3">
+            <div class="card-content">
+                <h3>Швейцария (Аарау и Цюрих)</h3>
+                <p>Швейцария (Аарау и Цюрих): Здесь он заканчивал школу и получал высшее образование.</p>
+            </div>
+        </div>
+
+               </div>
+
+    </div>
+
+</body>
+</html>
